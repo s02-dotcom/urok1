@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Микро-урок: новые слова + Infinitive of purpose</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f5efe8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+
+        .lesson-card {
+            max-width: 900px;
+            width: 100%;
+            background: #fffbf7;
+            border-radius: 48px 48px 36px 36px;
+            padding: 30px 28px 38px;
+            box-shadow: 0 20px 40px rgba(100, 60, 30, 0.10), 0 6px 20px rgba(0,0,0,0.03);
+            border: 1px solid #f0e4d8;
+        }
+
+        h1 {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #3a281a;
+            border-bottom: 3px dashed #decbb8;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        h1 i { color: #c7874a; font-size: 2.4rem; }
+        .subhead {
+            background: #efe4d9;
+            display: inline-block;
+            padding: 6px 28px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #4f3824;
+            margin-bottom: 28px;
+        }
+
+        /* ----- БЛОК ТЕОРИИ (карточки слов) ----- */
+        .theory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            background: #fcf8f3;
+            border-radius: 36px;
+            padding: 22px 18px;
+            margin-bottom: 34px;
+            border: 1px solid #e8dbcf;
+        }
+        .word-card {
+            background: white;
+            border-radius: 28px;
+            padding: 16px 10px 14px;
+            text-align: center;
+            box-shadow: 0 5px 0 #e2d2c2;
+            border: 1px solid #eddccc;
+            transition: 0.1s;
+        }
+        .word-card .emoji-big { font-size: 2.4rem; display: block; margin-bottom: 6px; }
+        .word-card .word { font-weight: 700; font-size: 1.1rem; color: #2f1f12; }
+        .word-card .hint { font-size: 0.75rem; color: #7a624a; margin-top: 3px; }
+
+        /* ----- УПРАЖНЕНИЕ 1: ВВОД СЛОВ ----- */
+        .exercise-area { margin: 8px 0 24px; }
+        .sentence-item {
+            background: #fcf6f0;
+            border-radius: 28px;
+            padding: 16px 20px 18px;
+            margin-bottom: 16px;
+            border-left: 6px solid #dbb594;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 16px;
+        }
+        .sentence-item .text { font-size: 1.05rem; color: #352619; flex: 1 1 200px; }
+        .sentence-item .text .blank-highlight {
+            display: inline-block;
+            min-width: 100px;
+            border-bottom: 2px dashed #b87a48;
+            padding: 0 4px;
+            font-weight: 600;
+            color: #a5571d;
+        }
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            flex: 0 1 auto;
+        }
+        .input-group input[type="text"] {
+            border: 2px solid #dcc9b8;
+            border-radius: 60px;
+            padding: 9px 16px;
+            font-size: 0.95rem;
+            min-width: 140px;
+            background: white;
+            outline: none;
+            transition: 0.15s;
+            font-weight: 500;
+            color: #2d1d0f;
+        }
+        .input-group input[type="text"]:focus {
+            border-color: #b87a48;
+            box-shadow: 0 0 0 3px #f1dfd0;
+        }
+        .input-group input.correct {
+            border-color: #3f8a3f;
+            background: #ebf7eb;
+            box-shadow: 0 0 0 2px #b8d9b8;
+        }
+        .input-group input.wrong {
+            border-color: #b14545;
+            background: #fce8e8;
+            box-shadow: 0 0 0 2px #f0c4c4;
+        }
+        .btn {
+            background: #c28a55;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 9px 22px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #7a5839;
+            transition: 0.08s linear;
+            border: 1px solid #dba06a;
+        }
+        .btn:active { transform: translateY(4px); box-shadow: 0 0px 0 #7a5839; }
+        .btn-secondary {
+            background: #a88b74;
+            box-shadow: 0 4px 0 #6f5845;
+            border-color: #b99b84;
+        }
+        .btn-secondary:active { transform: translateY(4px); box-shadow: 0 0px 0 #6f5845; }
+        .btn-success {
+            background: #5f9e5f;
+            box-shadow: 0 4px 0 #3d6f3d;
+            border-color: #73b073;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        .status-icon { font-size: 1.3rem; min-width: 28px; text-align: center; }
+        .retry-btn {
+            background: #c98d6b;
+            box-shadow: 0 4px 0 #8f6247;
+            border-color: #dba575;
+            padding: 7px 16px;
+            font-size: 0.85rem;
+        }
+        .retry-btn:active { transform: translateY(4px); box-shadow: 0 0px 0 #8f6247; }
+
+        /* ----- УПРАЖНЕНИЕ 2: СООТНЕСЕНИЕ (drag-like, но клик) ----- */
+        .match-section {
+            background: #f7f0e8;
+            border-radius: 36px;
+            padding: 22px 22px 26px;
+            margin: 28px 0 24px;
+            border: 1px solid #e2d3c4;
+        }
+        .match-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            color: #3a281a;
+            margin-bottom: 16px;
+        }
+        .match-section h3 i { color: #b87a48; }
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 24px;
+        }
+        @media (max-width: 600px) {
+            .match-grid { grid-template-columns: 1fr; }
+        }
+        .match-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border-radius: 60px;
+            padding: 10px 16px 10px 20px;
+            border: 2px solid #e2d3c4;
+            transition: 0.1s;
+            flex-wrap: wrap;
+        }
+        .match-item .ru-word {
+            font-weight: 600;
+            color: #3d2b1b;
+            min-width: 80px;
+        }
+        .match-item select {
+            border: 2px solid #dcc9b8;
+            border-radius: 40px;
+            padding: 6px 12px;
+            font-size: 0.9rem;
+            background: white;
+            outline: none;
+            flex: 1;
+            min-width: 120px;
+            cursor: pointer;
+        }
+        .match-item select:focus { border-color: #b87a48; box-shadow: 0 0 0 3px #f1dfd0; }
+        .match-item .match-status { font-size: 1.2rem; min-width: 30px; text-align: center; }
+        .match-item.correct-match { border-color: #3f8a3f; background: #ebf7eb; }
+        .match-item.wrong-match { border-color: #b14545; background: #fce8e8; }
+        .match-item .match-retry {
+            background: #c98d6b;
+            box-shadow: 0 3px 0 #8f6247;
+            border: none;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: none;
+        }
+        .match-item .match-retry:active { transform: translateY(3px); box-shadow: 0 0px 0 #8f6247; }
+
+        /* ----- БЛОК INFINITIVE OF PURPOSE ----- */
+        .infinitive-section {
+            background: linear-gradient(135deg, #f7ede3 0%, #f0dfce 100%);
+            border-radius: 36px;
+            padding: 24px 26px 28px;
+            margin: 28px 0 20px;
+            border: 2px solid #dbb594;
+            box-shadow: 0 6px 16px rgba(130, 80, 40, 0.08);
+        }
+        .infinitive-section h3 {
+            font-size: 1.6rem;
+            color: #3a281a;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .infinitive-section h3 i { color: #b16a32; }
+        .grammar-example {
+            background: white;
+            border-radius: 24px;
+            padding: 12px 20px;
+            margin: 10px 0;
+            border-left: 5px solid #d48d52;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .grammar-example i { color: #b16a32; font-size: 1.2rem; width: 2rem; text-align: center; }
+        .grammar-example strong { color: #a5571d; }
+        .grammar-highlight {
+            background: #f7ddc2;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #392816;
+        }
+        .infinitive-practice {
+            background: #f5ede3;
+            border-radius: 30px;
+            padding: 16px 20px;
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+        .infinitive-practice input[type="text"] {
+            border: 2px solid #dcc9b8;
+            border-radius: 60px;
+            padding: 9px 18px;
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 180px;
+            background: white;
+            outline: none;
+        }
+        .infinitive-practice input[type="text"]:focus {
+            border-color: #b87a48;
+            box-shadow: 0 0 0 3px #f1dfd0;
+        }
+        .infinitive-practice .btn { background: #9f7a5a; box-shadow: 0 4px 0 #6b4f33; }
+
+        /* ----- СЧЁТЧИК И ФИНАЛ ----- */
+        .counter-area {
+            background: #f3e9df;
+            border-radius: 60px;
+            padding: 16px 28px;
+            margin-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            border: 1px solid #e0cfbf;
+        }
+        .counter-area .score { font-weight: 700; font-size: 1.2rem; color: #3d2b1b; }
+        .counter-area .score span {
+            background: #dbb594;
+            padding: 4px 16px;
+            border-radius: 40px;
+            color: #2a1c0f;
+        }
+        .final-message {
+            background: #d4e8d4;
+            border-radius: 60px;
+            padding: 10px 28px;
+            font-weight: 600;
+            color: #1d4a1d;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+        }
+        .final-message.show { display: flex; }
+        .reset-btn {
+            background: #b8a084;
+            box-shadow: 0 4px 0 #7d6955;
+            border-color: #ccb69c;
+            padding: 10px 28px;
+        }
+
+        /* ----- АДАПТИВ ----- */
+        @media (max-width: 650px) {
+            .lesson-card { padding: 20px 14px 28px; }
+            h1 { font-size: 1.7rem; }
+            .sentence-item { flex-direction: column; align-items: stretch; }
+            .input-group { flex-wrap: wrap; justify-content: flex-start; }
+            .input-group input[type="text"] { min-width: 120px; flex: 1; }
+            .theory-grid { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; padding: 14px 10px; }
+            .counter-area { flex-direction: column; align-items: stretch; text-align: center; }
+            .final-message { justify-content: center; }
+            .match-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 400px) {
+            .word-card .emoji-big { font-size: 1.8rem; }
+            .word-card .word { font-size: 0.95rem; }
+            .btn { padding: 7px 16px; font-size: 0.85rem; }
+        }
+        .fade-in { animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { 0% { opacity: 0.6; transform: translateY(4px); } 100% { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+<div class="lesson-card" id="app">
+
+    <h1>
+        <i>📺</i> Микро-урок: новые слова
+        <span style="font-size: 1rem; background: #efe4d9; padding: 4px 18px; border-radius: 60px; margin-left: auto; font-weight: 500;">10 слов</span>
+    </h1>
+    <div class="subhead">📖 Посмотри на карточки, затем выполни задания</div>
+
+    <!-- БЛОК ТЕОРИИ: 10 слов -->
+    <div class="theory-grid">
+        <div class="word-card"><span class="emoji-big">📺</span><span class="word">cartoon</span><span class="hint">мультфильм</span></div>
+        <div class="word-card"><span class="emoji-big">📻</span><span class="word">radio</span><span class="hint">радио</span></div>
+        <div class="word-card"><span class="emoji-big">🎥</span><span class="word">camcorder</span><span class="hint">видеокамера</span></div>
+        <div class="word-card"><span class="emoji-big">📰</span><span class="word">the news</span><span class="hint">новости</span></div>
+        <div class="word-card"><span class="emoji-big">🌍</span><span class="word">documentary</span><span class="hint">документальный</span></div>
+        <div class="word-card"><span class="emoji-big">🔀</span><span class="word">channel</span><span class="hint">канал</span></div>
+        <div class="word-card"><span class="emoji-big">📢</span><span class="word">advert</span><span class="hint">реклама</span></div>
+        <div class="word-card"><span class="emoji-big">🎮</span><span class="word">remote control</span><span class="hint">пульт</span></div>
+        <div class="word-card"><span class="emoji-big">📡</span><span class="word">TV programme</span><span class="hint">телепрограмма</span></div>
+        <div class="word-card"><span class="emoji-big">📱</span><span class="word">mobile phone</span><span class="hint">мобильный</span></div>
+    </div>
+
+    <!-- УПРАЖНЕНИЕ 1: ВВОД СЛОВ (4 предложения) -->
+    <div class="exercise-area">
+        <div class="sentence-item" data-index="0">
+            <span class="text">I like watching a funny <span class="blank-highlight">______</span> on Saturday morning.</span>
+            <div class="input-group">
+                <input type="text" id="input0" placeholder="впиши слово" autocomplete="off">
+                <button class="btn" data-index="0" onclick="checkAnswer(0)">✅ Проверить</button>
+                <span class="status-icon" id="status0"></span>
+                <button class="btn btn-secondary retry-btn" id="retry0" style="display:none;" onclick="resetQuestion(0)">🔄 Попробовать еще раз</button>
+            </div>
+        </div>
+        <div class="sentence-item" data-index="1">
+            <span class="text">My dad always watches <span class="blank-highlight">______</span> at 9 p.m. to know what's happening.</span>
+            <div class="input-group">
+                <input type="text" id="input1" placeholder="впиши слово" autocomplete="off">
+                <button class="btn" data-index="1" onclick="checkAnswer(1)">✅ Проверить</button>
+                <span class="status-icon" id="status1"></span>
+                <button class="btn btn-secondary retry-btn" id="retry1" style="display:none;" onclick="resetQuestion(1)">🔄 Попробовать еще раз</button>
+            </div>
+        </div>
+        <div class="sentence-item" data-index="2">
+            <span class="text">I use the <span class="blank-highlight">______</span> to change the TV channel from the sofa.</span>
+            <div class="input-group">
+                <input type="text" id="input2" placeholder="впиши слово" autocomplete="off">
+                <button class="btn" data-index="2" onclick="checkAnswer(2)">✅ Проверить</button>
+                <span class="status-icon" id="status2"></span>
+                <button class="btn btn-secondary retry-btn" id="retry2" style="display:none;" onclick="resetQuestion(2)">🔄 Попробовать еще раз</button>
+            </div>
+        </div>
+        <div class="sentence-item" data-index="3">
+            <span class="text">I called my friend on my <span class="blank-highlight">______</span> to ask about homework.</span>
+            <div class="input-group">
+                <input type="text" id="input3" placeholder="впиши слово" autocomplete="off">
+                <button class="btn" data-index="3" onclick="checkAnswer(3)">✅ Проверить</button>
+                <span class="status-icon" id="status3"></span>
+                <button class="btn btn-secondary retry-btn" id="retry3" style="display:none;" onclick="resetQuestion(3)">🔄 Попробовать еще раз</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- УПРАЖНЕНИЕ 2: СООТНЕСЕНИЕ РУССКИЙ-АНГЛИЙСКИЙ -->
+    <div class="match-section">
+        <h3><i>🔗</i> Соотнеси слово с переводом</h3>
+        <div class="match-grid" id="matchGrid">
+            <!-- элементы будут добавлены через JS -->
+        </div>
+        <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+            <button class="btn" onclick="checkAllMatches()">✅ Проверить все</button>
+            <span id="matchScore" style="font-weight: 600; color: #3d2b1b;">Правильно: 0 из 6</span>
+            <button class="btn btn-secondary reset-btn" onclick="resetMatch()" style="box-shadow:0 4px 0 #6f5845;">🔄 Сбросить</button>
+        </div>
+        <div id="matchFinalMessage" style="margin-top: 12px; font-weight: 600; color: #1d4a1d; display: none;">🎉 Отлично! Все слова соотнесены верно!</div>
+    </div>
+
+    <!-- БЛОК INFINITIVE OF PURPOSE -->
+    <div class="infinitive-section">
+        <h3><i>🎯</i> Infinitive of purpose</h3>
+        <p style="margin-bottom: 10px; font-size: 1.05rem; color: #3d2b1b;">
+            <strong>Инфинитив цели</strong> показывает, <span class="grammar-highlight">зачем</span> или <span class="grammar-highlight">для чего</span> мы совершаем действие.
+        </p>
+        <div class="grammar-example">
+            <i>📺</i> <span><strong>I turned on the TV</strong> <span class="grammar-highlight">to watch</span> sports.</span>
+            <span style="color: #6b4f33; font-size: 0.9rem;">→ Я включил ТВ, <strong>чтобы посмотреть</strong> спорт.</span>
+        </div>
+        <div class="grammar-example">
+            <i>📻</i> <span><strong>He turned on the radio</strong> <span class="grammar-highlight">to listen</span> to music.</span>
+            <span style="color: #6b4f33; font-size: 0.9rem;">→ Он включил радио, <strong>чтобы послушать</strong> музыку.</span>
+        </div>
+        <div class="grammar-example">
+            <i>📱</i> <span><strong>I use my mobile phone</strong> <span class="grammar-highlight">to call</span> my friends.</span>
+            <span style="color: #6b4f33; font-size: 0.9rem;">→ Я использую телефон, <strong>чтобы позвонить</strong> друзьям.</span>
+        </div>
+        <div style="margin-top: 8px; font-size: 0.95rem; color: #4d341f;">
+            <i>💡</i> Формула: <strong>глагол + to + инфинитив (глагол в начальной форме)</strong>
+        </div>
+
+        <!-- Практика Infinitive -->
+        <div class="infinitive-practice">
+            <span style="font-weight: 600;">✏️ Составь фразу с <em>to + глагол</em>:</span>
+            <input type="text" id="infinitiveInput" placeholder="например: to watch a film">
+            <button class="btn" onclick="checkInfinitive()">✅ Проверить</button>
+            <span id="infinitiveStatus" style="font-weight: 500;"></span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+            <span style="background: white; padding: 4px 16px; border-radius: 30px; border:1px solid #dbb594;">to watch</span>
+            <span style="background: white; padding: 4px 16px; border-radius: 30px; border:1px solid #dbb594;">to see</span>
+            <span style="background: white; padding: 4px 16px; border-radius: 30px; border:1px solid #dbb594;">to listen</span>
+            <span style="background: white; padding: 4px 16px; border-radius: 30px; border:1px solid #dbb594;">to change</span>
+            <span style="background: white; padding: 4px 16px; border-radius: 30px; border:1px solid #dbb594;">to call</span>
+            <span style="background: white; padding: 4px 16px; border-radius: 30px; border:1px solid #dbb594;">to take</span>
+        </div>
+    </div>
+
+    <!-- СЧЁТЧИК + ФИНАЛ -->
+    <div class="counter-area">
+        <div class="score">🎯 Правильно: <span id="scoreDisplay">0</span> из 4</div>
+        <div class="final-message" id="finalMessage"><span>🎉 Поздравляю! Ты выучил все слова!</span></div>
+        <button class="btn reset-btn" onclick="resetAll()">🔄 Начать заново</button>
+    </div>
+
+</div>
+
+<script>
+    // ----- ДАННЫЕ ДЛЯ СООТНЕСЕНИЯ (6 пар) -----
+    const matchPairs = [
+        { ru: 'мультфильм', en: 'cartoon' },
+        { ru: 'радио', en: 'radio' },
+        { ru: 'видеокамера', en: 'camcorder' },
+        { ru: 'новости', en: 'the news' },
+        { ru: 'документальный', en: 'documentary' },
+        { ru: 'пульт', en: 'remote control' }
+    ];
+
+    // Перемешиваем массив для случайного порядка
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    let shuffledPairs = shuffleArray([...matchPairs]);
+    let matchStates = []; // для каждого элемента: null, true, false
+    let matchScoreCount = 0;
+
+    // Рендерим задание на соотнесение
+    function renderMatch() {
+        const grid = document.getElementById('matchGrid');
+        grid.innerHTML = '';
+        matchStates = [];
+        shuffledPairs.forEach((pair, idx) => {
+            matchStates.push(null);
+            const div = document.createElement('div');
+            div.className = 'match-item';
+            div.dataset.idx = idx;
+            div.innerHTML = `
+                <span class="ru-word">${pair.ru}</span>
+                <select id="matchSelect${idx}">
+                    <option value="">-- выбери --</option>
+                    <option value="cartoon">cartoon</option>
+                    <option value="radio">radio</option>
+                    <option value="camcorder">camcorder</option>
+                    <option value="the news">the news</option>
+                    <option value="documentary">documentary</option>
+                    <option value="remote control">remote control</option>
+                </select>
+                <span class="match-status" id="matchStatus${idx}"></span>
+                <button class="match-retry" id="matchRetry${idx}" onclick="resetMatchItem(${idx})">🔄 Еще раз</button>
+            `;
+            grid.appendChild(div);
+        });
+        updateMatchScore();
+    }
+
+    // Проверка одного элемента соотнесения
+    function checkMatchItem(idx) {
+        const select = document.getElementById(`matchSelect${idx}`);
+        const status = document.getElementById(`matchStatus${idx}`);
+        const item = document.querySelector(`.match-item[data-idx="${idx}"]`);
+        const retryBtn = document.getElementById(`matchRetry${idx}`);
+
+        const userValue = select.value.trim().toLowerCase();
+        const correct = shuffledPairs[idx].en.toLowerCase();
+
+        if (userValue === correct) {
+            matchStates[idx] = true;
+            item.classList.add('correct-match');
+            item.classList.remove('wrong-match');
+            status.textContent = '✅';
+            retryBtn.style.display = 'none';
+            select.disabled = true;
+        } else {
+            matchStates[idx] = false;
+            item.classList.add('wrong-match');
+            item.classList.remove('correct-match');
+            status.textContent = '❌';
+            retryBtn.style.display = 'inline-block';
+        }
+        updateMatchScore();
+        checkMatchFinal();
+    }
+
+    // Проверка всех элементов соотнесения
+    function checkAllMatches() {
+        for (let i = 0; i < shuffledPairs.length; i++) {
+            if (matchStates[i] !== true) {
+                checkMatchItem(i);
+            }
+        }
+    }
+
+    // Сброс одного элемента
+    function resetMatchItem(idx) {
+        const select = document.getElementById(`matchSelect${idx}`);
+        const status = document.getElementById(`matchStatus${idx}`);
+        const item = document.querySelector(`.match-item[data-idx="${idx}"]`);
+        const retryBtn = document.getElementById(`matchRetry${idx}`);
+
+        select.value = '';
+        select.disabled = false;
+        status.textContent = '';
+        item.classList.remove('correct-match', 'wrong-match');
+        retryBtn.style.display = 'none';
+        matchStates[idx] = null;
+        updateMatchScore();
+        document.getElementById('matchFinalMessage').style.display = 'none';
+    }
+
+    // Сброс всего match
+    function resetMatch() {
+        shuffledPairs = shuffleArray([...matchPairs]);
+        renderMatch();
+        document.getElementById('matchFinalMessage').style.display = 'none';
+    }
+
+    // Обновление счёта match
+    function updateMatchScore() {
+        let count = 0;
+        for (let i = 0; i < matchStates.length; i++) {
+            if (matchStates[i] === true) count++;
+        }
+        matchScoreCount = count;
+        document.getElementById('matchScore').textContent = `Правильно: ${count} из ${matchPairs.length}`;
+    }
+
+    // Проверка финала match
+    function checkMatchFinal() {
+        let allCorrect = true;
+        for (let i = 0; i < matchStates.length; i++) {
+            if (matchStates[i] !== true) { allCorrect = false; break; }
+        }
+        if (allCorrect && matchStates.length > 0) {
+            document.getElementById('matchFinalMessage').style.display = 'block';
+        } else {
+            document.getElementById('matchFinalMessage').style.display = 'none';
+        }
+    }
+
+    // ----- УПРАЖНЕНИЕ 1: ВВОД СЛОВ -----
+    const correctAnswers = ["cartoon", "the news", "remote control", "mobile phone"];
+    let questionState = [null, null, null, null];
+    let score = 0;
+
+    const inputs = [
+        document.getElementById('input0'),
+        document.getElementById('input1'),
+        document.getElementById('input2'),
+        document.getElementById('input3')
+    ];
+    const statusIcons = [
+        document.getElementById('status0'),
+        document.getElementById('status1'),
+        document.getElementById('status2'),
+        document.getElementById('status3')
+    ];
+    const retryButtons = [
+        document.getElementById('retry0'),
+        document.getElementById('retry1'),
+        document.getElementById('retry2'),
+        document.getElementById('retry3')
+    ];
+    const checkButtons = document.querySelectorAll('.btn[data-index]');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const finalMessage = document.getElementById('finalMessage');
+
+    function updateScoreAndFinal() {
+        let correctCount = 0;
+        for (let i = 0; i < questionState.length; i++) {
+            if (questionState[i] === true) correctCount++;
+        }
+        score = correctCount;
+        scoreDisplay.textContent = score;
+        if (score === 4) {
+            finalMessage.classList.add('show');
+        } else {
+            finalMessage.classList.remove('show');
+        }
+    }
+
+    function checkAnswer(index) {
+        if (questionState[index] === true) return;
+        const input = inputs[index];
+        const userValue = input.value.trim().toLowerCase();
+        const correct = correctAnswers[index].toLowerCase();
+
+        if (userValue === correct) {
+            questionState[index] = true;
+            input.classList.add('correct');
+            input.classList.remove('wrong');
+            input.disabled = true;
+            statusIcons[index].textContent = '✅';
+            checkButtons[index].style.display = 'none';
+            retryButtons[index].style.display = 'none';
+            updateScoreAndFinal();
+        } else {
+            questionState[index] = false;
+            input.classList.add('wrong');
+            input.classList.remove('correct');
+            statusIcons[index].textContent = '❌';
+            retryButtons[index].style.display = 'inline-flex';
+            input.disabled = false;
+        }
+    }
+
+    function resetQuestion(index) {
+        const input = inputs[index];
+        questionState[index] = null;
+        input.classList.remove('wrong', 'correct');
+        input.disabled = false;
+        input.value = '';
+        statusIcons[index].textContent = '';
+        retryButtons[index].style.display = 'none';
+        checkButtons[index].style.display = 'inline-flex';
+        updateScoreAndFinal();
+        input.focus();
+    }
+
+    function resetAll() {
+        for (let i = 0; i < 4; i++) {
+            const input = inputs[i];
+            input.classList.remove('correct', 'wrong');
+            input.disabled = false;
+            input.value = '';
+            statusIcons[i].textContent = '';
+            questionState[i] = null;
+            retryButtons[i].style.display = 'none';
+            checkButtons[i].style.display = 'inline-flex';
+        }
+        score = 0;
+        updateScoreAndFinal();
+        finalMessage.classList.remove('show');
+        // Сброс match
+        resetMatch();
+        // Сброс infinitive
+        document.getElementById('infinitiveInput').value = '';
+        document.getElementById('infinitiveStatus').textContent = '';
+        inputs[0].focus();
+    }
+
+    // Enter для полей ввода
+    inputs.forEach((input, idx) => {
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                checkAnswer(idx);
+            }
+        });
+    });
+
+    // ----- INFINITIVE PRACTICE -----
+    function checkInfinitive() {
+        const input = document.getElementById('infinitiveInput');
+        const status = document.getElementById('infinitiveStatus');
+        const userValue = input.value.trim().toLowerCase();
+
+        if (userValue.startsWith('to ') && userValue.length > 3) {
+            status.innerHTML = '✅ Отлично! <span style="font-size:0.9rem; color:#3d6b3d;">Пример: "I use my phone ' + userValue + '"</span>';
+            status.style.color = '#1d4a1d';
+            input.style.borderColor = '#3f8a3f';
+        } else {
+            status.innerHTML = '❌ Начни с "to " и добавь глагол. Например: "to watch"';
+            status.style.color = '#b14545';
+            input.style.borderColor = '#b14545';
+            setTimeout(() => { input.style.borderColor = '#dcc9b8'; }, 1500);
+        }
+    }
+
+    // Инициализация
+    renderMatch();
+    updateScoreAndFinal();
+
+    console.log('✅ Микро-урок загружен. Слова: cartoon, radio, camcorder, the news, documentary, channel, advert, remote control, TV programme, mobile phone');
+</script>
+
+</body>
+</html>
